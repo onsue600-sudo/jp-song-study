@@ -12,6 +12,10 @@
 <meta property="og:title" content="노래로 일본어 공부">
 <meta property="og:description" content="좋아하는 일본 노래를 올려 가사·후리가나·해석으로 한 곡씩 공부하는 웹 앱. 구간 반복, 재생 속도 조절, 복습 별표, 핵심 단어 메모까지 한 화면에서.">
 <meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9A4E08">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* ==========================================================================
    디자인 노트 — 노래로 일본어 공부
@@ -1093,6 +1097,26 @@ button{ -webkit-tap-highlight-color: transparent; }
   .line-star.pop{ animation: none; }
   *{ scroll-behavior: auto; }
 }
+
+/* ---------- 바닥글 ---------- */
+.app-foot{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  padding: 22px 4px 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.app-foot a{
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--paper-edge);
+  text-underline-offset: 3px;
+}
+.app-foot a:hover, .app-foot a:focus-visible{ color: var(--accent); text-decoration-color: var(--accent); }
+.app-foot .sep{ opacity: .6; }
 </style>
 </head>
 <body>
@@ -1290,6 +1314,12 @@ button{ -webkit-tap-highlight-color: transparent; }
       </div>
     </main>
   </div>
+
+  <footer class="app-foot">
+    <a href="privacy.html">개인정보처리방침</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>음원과 메모는 이 기기에만 저장돼요</span>
+  </footer>
 </div>
 
 <!-- 곡 추가/수정 시트 -->
@@ -2365,6 +2395,17 @@ button{ -webkit-tap-highlight-color: transparent; }
 
   boot();
 })();
+</script>
+
+<script>
+  /* PWA 서비스 워커 등록 (오프라인 캐시) */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('서비스 워커를 등록하지 못했어요:', err);
+      });
+    });
+  }
 </script>
 </body>
 </html>

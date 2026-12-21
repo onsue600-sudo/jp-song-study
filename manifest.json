@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "노래로 일본어 공부",
+  "short_name": "노래일본어",
+  "description": "좋아하는 일본 노래를 올려 가사·후리가나·해석으로 한 곡씩 공부하는 웹 앱. 구간 반복, 재생 속도 조절, 복습 별표, 핵심 단어 메모까지 한 화면에서.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4ECDD",
+  "theme_color": "#9A4E08",
+  "categories": ["education", "music"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
